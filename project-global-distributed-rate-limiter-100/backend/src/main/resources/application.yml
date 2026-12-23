@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: global-rate-limiter
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:ratelimiter;MODE=MySQL;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+server:
+  port: ${SERVER_PORT:8080}
+app:
+  region: ${REGION:india}
+  fail-open: ${FAIL_OPEN:false}

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+WRAPPER_JAR="$BASE_DIR/.mvn/wrapper/maven-wrapper.jar"
+if [ ! -f "$WRAPPER_JAR" ]; then
+  WRAPPER_URL=$(sed -n 's/^wrapperUrl=//p' "$BASE_DIR/.mvn/wrapper/maven-wrapper.properties")
+  if [ -z "$WRAPPER_URL" ]; then echo "wrapperUrl is missing" >&2; exit 1; fi
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$WRAPPER_URL" -o "$WRAPPER_JAR"; else wget -q "$WRAPPER_URL" -O "$WRAPPER_JAR"; fi
+fi
+exec java -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"
